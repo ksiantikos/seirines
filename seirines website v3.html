@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seirines - tis rok</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-black: #050505;
+      --card-bg: #111111;
+      --text-main: #ffffff;
+      --text-dim: #888888;
+      --accent: #ffffff;
+      --track-hover: #1a1a1a;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      font-family: 'serif', Georgia, 'Times New Roman', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding-bottom: 100px; /* Space for the fixed player */
+    }
+
+    /* Header Section */
+    header {
+      width: 90%;
+      max-width: 800px;
+      padding: 60px 0 20px 0;
+      border-bottom: 1px solid #222;
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: -1px;
+    }
+	
+	
+
+    .subtitle {
+      font-size: 1.8rem;
+      color: var(--text-dim);
+      margin-top: -10px;
+    }
+
+    /* Playlist Section */
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin-top: 30px;
+    }
+
+    h3 {
+      font-family: sans-serif;
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .track-list {
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      border-bottom: 1px solid #222;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+
+    .track-item:hover {
+      background: var(--track-hover);
+    }
+
+    .track-item:last-child {
+      border-bottom: none;
+    }
+
+    .play-icon { font-size: 0.8rem; width: 30px; }
+    .track-num { width: 30px; color: var(--text-dim); font-size: 0.9rem; }
+    .track-name { flex-grow: 1; font-weight: 600; }
+    .track-duration { color: var(--text-dim); font-size: 0.9rem; }
+
+    /* Custom Player Bar */
+    .player-bar {
+      position: fixed;
+      bottom: 80px;
+      width: 90%;
+      max-width: 800px;
+      background: rgba(17, 17, 17, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 15px 25px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border: 1px solid #333;
+    }
+
+    .progress-container {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    input[type="range"] {
+      flex-grow: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 90%;
+      text-align: center;
+      padding: 10px;
+      background: #111;
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .social-icons {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 1.2rem;
+    }
+
+    .social-icons a { color: var(--text-dim); transition: 0.3s; }
+    .social-icons a:hover { color: white; }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Σειρήνες</h1>
+  <h2><div class="subtitle">της ροκ</div></h2>
+</header>
+
+<div class="container">
+  <h3>Audio Tracks</h3>
+  <div class="track-list">
+  
+    <!-- Track 1 -->
+    <div class="track-item" data-src="tracklist/Seirines_Cheerio_remastered_48khz_24bit_flac.flac">
+      <div class="track-name">Cheerio</div>
+    </div>
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+  </div>
+</div>
+
+<!-- Sticky Global Player -->
+<div class="player-bar">
+  
+  <button id="play-btn"><i class="fas fa-play"></i></button>
+  <span id="track-title" style="min-width: 120px;">No track</span>
+  <div class="progress-container">
+    <span id="current-time">0:00</span>
+    <input id="progress" type="range" value="0" max="100">
+    <span id="duration">0:00</span>
+  </div>
+  <i class="fas fa-volume-up"></i>
+  <input id="volume" type="range" style="width: 80px;" value="80">
+</div>
+  <span style="min-width: 80px;"></span>
+ 
+
+
+
+<audio id="main-audio" src=""></audio>
+
+<footer>
+  © Seirines - All rights reserved to the people in the room -
+</footer>
+
+
+<script>
+  const audio = document.getElementById('main-audio');
+const trackItems = document.querySelectorAll('.track-item');
+
+const playBtn = document.getElementById('play-btn');
+const progress = document.getElementById('progress');
+const volume = document.getElementById('volume');
+const currentTimeEl = document.getElementById('current-time');
+const durationEl = document.getElementById('duration');
+const trackTitle = document.getElementById('track-title');
+
+// ▶️ Click track
+trackItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const fileRoute = item.getAttribute('data-src');
+    const title = item.querySelector('.track-name').textContent;
+
+    if (fileRoute) {
+      audio.src = fileRoute;
+      audio.play();
+      trackTitle.textContent = title;
+    }
+  });
+});
+
+// ▶️ Play / Pause button
+playBtn.addEventListener('click', () => {
+  if (audio.paused) {
+    audio.play();
+  } else {
+    audio.pause();
+  }
+});
+
+// 🔁 Change icon
+audio.addEventListener('play', () => {
+  playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+});
+
+audio.addEventListener('pause', () => {
+  playBtn.innerHTML = '<i class="fas fa-play"></i>';
+});
+
+// ⏱ Update progress
+audio.addEventListener('timeupdate', () => {
+  const percent = (audio.currentTime / audio.duration) * 100;
+  progress.value = percent || 0;
+  currentTimeEl.textContent = formatTime(audio.currentTime);
+});
+
+// ⏱ Duration
+audio.addEventListener('loadedmetadata', () => {
+  durationEl.textContent = formatTime(audio.duration);
+});
+
+// 🎚 Seek
+progress.addEventListener('input', () => {
+  audio.currentTime = (progress.value / 100) * audio.duration;
+});
+
+// 🔊 Volume
+volume.addEventListener('input', () => {
+  audio.volume = volume.value / 100;
+});
+
+// ⏱ Format time
+function formatTime(time) {
+  const min = Math.floor(time / 60);
+  const sec = Math.floor(time % 60).toString().padStart(2, '0');
+  return `${min}:${sec}`;
+}
+</script>
+
+
+</body>
+</html>
